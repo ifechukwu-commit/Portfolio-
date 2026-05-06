@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chiwetalu Ifechukwu — Copywriter</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f2ee;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --card: #111111;
+    --card2: #161616;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    padding: 1.4rem 4rem;
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(10,10,10,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,168,76,0.12);
+  }
+  .nav-logo { font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--gold); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    color: var(--white); text-decoration: none;
+    font-size: 0.82rem; letter-spacing: 0.08em;
+    text-transform: uppercase; opacity: 0.6;
+    transition: opacity 0.2s, color 0.2s;
+  }
+  .nav-links a:hover { opacity: 1; color: var(--gold); }
+
+  .hero {
+    min-height: 100vh; display: flex; flex-direction: column;
+    justify-content: center; padding: 100px 4rem 4rem;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; top: -20%; right: -10%;
+    width: 650px; height: 650px;
+    background: radial-gradient(circle, rgba(201,168,76,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-tag {
+    font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 0.8rem;
+    opacity: 0; animation: fadeUp 0.6s 0.1s forwards;
+  }
+  .hero-tag::before { content: ''; width: 36px; height: 1px; background: var(--gold); }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 6.5vw, 5.5rem);
+    line-height: 1.06; font-weight: 900; max-width: 780px;
+    opacity: 0; animation: fadeUp 0.6s 0.25s forwards;
+  }
+  .hero h1 em { font-style: italic; color: var(--gold); }
+  .hero-sub {
+    margin-top: 1.8rem; max-width: 480px;
+    font-size: 0.97rem; line-height: 1.75;
+    color: rgba(245,242,238,0.6);
+    opacity: 0; animation: fadeUp 0.6s 0.4s forwards;
+  }
+  .hero-cta {
+    margin-top: 2.8rem; display: flex; gap: 1rem; flex-wrap: wrap;
+    opacity: 0; animation: fadeUp 0.6s 0.55s forwards;
+  }
+  .btn-gold {
+    padding: 0.85rem 2rem; background: var(--gold); color: var(--black);
+    font-family: 'DM Sans', sans-serif; font-weight: 500;
+    font-size: 0.82rem; letter-spacing: 0.1em; text-transform: uppercase;
+    text-decoration: none; transition: background 0.2s, transform 0.2s; display: inline-block;
+  }
+  .btn-gold:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .btn-outline {
+    padding: 0.85rem 2rem; background: transparent; color: var(--white);
+    font-family: 'DM Sans', sans-serif; font-weight: 400;
+    font-size: 0.82rem; letter-spacing: 0.1em; text-transform: uppercase;
+    text-decoration: none; border: 1px solid rgba(255,255,255,0.2);
+    transition: border-color 0.2s, color 0.2s, transform 0.2s; display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+  .hero-stats {
+    margin-top: 5rem; display: flex; gap: 4rem;
+    opacity: 0; animation: fadeUp 0.6s 0.7s forwards;
+  }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: var(--gold); }
+  .stat-label { font-size: 0.75rem; opacity: 0.4; letter-spacing: 0.05em; margin-top: 0.2rem; }
+
+  section { padding: 6rem 4rem; border-top: 1px solid rgba(255,255,255,0.05); }
+  .section-tag {
+    font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 0.8rem;
+    display: flex; align-items: center; gap: 0.7rem;
+  }
+  .section-tag::before { content: ''; width: 28px; height: 1px; background: var(--gold); }
+  .section-tag.center { justify-content: center; }
+  .section-tag.center::before { display: none; }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    font-weight: 700; line-height: 1.2; margin-bottom: 1rem;
+  }
+
+  #about { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+  .about-text p { font-size: 0.95rem; line-height: 1.8; opacity: 0.65; margin-bottom: 1.1rem; }
+  .ai-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(201,168,76,0.08); border: 1px solid rgba(201,168,76,0.25);
+    padding: 0.5rem 1rem; margin-bottom: 1.5rem;
+    font-size: 0.78rem; color: var(--gold-light); letter-spacing: 0.05em;
+  }
+  .ai-badge span { opacity: 0.45; }
+  .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; margin-top: 1.8rem; }
+  .skill-item {
+    padding: 0.8rem 1rem; border: 1px solid rgba(201,168,76,0.15);
+    font-size: 0.8rem; letter-spacing: 0.04em; color: rgba(245,242,238,0.7);
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .skill-item:hover { border-color: var(--gold); background: rgba(201,168,76,0.04); }
+  .exp-card {
+    background: var(--card); border: 1px solid rgba(255,255,255,0.06);
+    padding: 1.8rem; margin-bottom: 1rem; transition: border-color 0.2s;
+  }
+  .exp-card:hover { border-color: rgba(201,168,76,0.3); }
+  .exp-role { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; margin-bottom: 0.25rem; }
+  .exp-company { font-size: 0.78rem; color: var(--gold); margin-bottom: 0.3rem; }
+  .exp-date { font-size: 0.72rem; opacity: 0.35; letter-spacing: 0.05em; margin-bottom: 0.7rem; }
+  .exp-desc { font-size: 0.85rem; opacity: 0.6; line-height: 1.65; }
+
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin-top: 3rem; }
+  .service-card {
+    background: var(--card); border: 1px solid rgba(255,255,255,0.05);
+    padding: 2.2rem 1.8rem; transition: border-color 0.25s, transform 0.25s;
+  }
+  .service-card:hover { border-color: rgba(201,168,76,0.3); transform: translateY(-3px); }
+  .service-num { font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 900; color: rgba(201,168,76,0.12); margin-bottom: 1.2rem; }
+  .service-title { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 700; margin-bottom: 0.7rem; }
+  .service-desc { font-size: 0.85rem; opacity: 0.55; line-height: 1.7; }
+
+  .portfolio-tabs { display: flex; gap: 0.5rem; margin: 2rem 0 2.5rem; flex-wrap: wrap; }
+  .tab-btn {
+    padding: 0.55rem 1.3rem; background: transparent;
+    border: 1px solid rgba(255,255,255,0.12); color: var(--white);
+    cursor: pointer; font-family: 'DM Sans', sans-serif;
+    font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; transition: all 0.2s;
+  }
+  .tab-btn.active, .tab-btn:hover { background: var(--gold); color: var(--black); border-color: var(--gold); }
+
+  .portfolio-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+  .p-card {
+    background: var(--card); border: 1px solid rgba(255,255,255,0.05);
+    transition: border-color 0.25s; display: none;
+  }
+  .p-card.active { display: block; }
+  .p-card:hover { border-color: rgba(201,168,76,0.3); }
+  .p-niche {
+    display: inline-block; font-size: 0.65rem; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--gold);
+    padding: 0.28rem 0.7rem; border: 1px solid rgba(201,168,76,0.25);
+    margin: 1.3rem 1.3rem 0;
+  }
+  .p-body { padding: 1rem 1.3rem 0; }
+  .p-type { font-size: 0.7rem; opacity: 0.35; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+  .p-title { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; line-height: 1.3; margin-bottom: 0.7rem; }
+  .p-excerpt { font-size: 0.83rem; opacity: 0.55; line-height: 1.7; margin-bottom: 0.8rem; }
+  .p-result { font-size: 0.74rem; color: rgba(201,168,76,0.7); padding-bottom: 1.2rem; font-style: italic; }
+  .p-expand-btn {
+    width: 100%; padding: 0.75rem; background: rgba(201,168,76,0.06);
+    border: none; border-top: 1px solid rgba(201,168,76,0.12);
+    color: var(--gold); cursor: pointer; font-family: 'DM Sans', sans-serif;
+    font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; transition: background 0.2s;
+  }
+  .p-expand-btn:hover { background: rgba(201,168,76,0.12); }
+  .p-full-copy {
+    display: none; padding: 1.5rem 1.3rem;
+    background: var(--card2); border-top: 1px solid rgba(201,168,76,0.1);
+    font-size: 0.83rem; line-height: 1.9; opacity: 0.8;
+    white-space: pre-wrap; font-family: 'DM Sans', sans-serif;
+  }
+  .p-full-copy.open { display: block; }
+
+  #contact { text-align: center; }
+  .contact-sub { font-size: 0.95rem; opacity: 0.55; max-width: 400px; margin: 1rem auto 2.5rem; line-height: 1.7; }
+  .contact-links { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .contact-item {
+    padding: 0.9rem 1.8rem; border: 1px solid rgba(255,255,255,0.1);
+    font-size: 0.82rem; color: var(--white); text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .contact-item:hover { border-color: var(--gold); color: var(--gold); }
+
+  footer {
+    padding: 1.8rem 4rem; border-top: 1px solid rgba(255,255,255,0.05);
+    display: flex; justify-content: space-between; font-size: 0.75rem; opacity: 0.3;
+  }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero, section { padding: 4rem 1.5rem; }
+    .hero { padding-top: 100px; }
+    #about { grid-template-columns: 1fr; gap: 3rem; }
+    .services-grid, .portfolio-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 2rem; flex-wrap: wrap; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Chiwetalu Ifechukwu</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#portfolio">Work</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-tag">Available for Remote Roles</div>
+  <h1>Words that <em>sell.</em><br>Copy that converts.</h1>
+  <p class="hero-sub">Performance copywriter for SaaS brands, health companies, and event businesses. Powered by AI workflows using Claude and Groq for faster delivery without cutting quality.</p>
+  <div class="hero-cta">
+    <a href="#portfolio" class="btn-gold">View My Work</a>
+    <a href="#contact" class="btn-outline">Let's Talk</a>
+  </div>
+  <div class="hero-stats">
+    <div><div class="stat-num">2+</div><div class="stat-label">Years Experience</div></div>
+    <div><div class="stat-num">6</div><div class="stat-label">Projects Delivered</div></div>
+    <div><div class="stat-num">3</div><div class="stat-label">Core Niches</div></div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="about-text">
+    <div class="section-tag">About Me</div>
+    <h2 class="section-title">Copy built to earn its place on the page.</h2>
+    <div class="ai-badge">Powered by <strong>Claude AI + Groq</strong> <span>|</span> Faster. Sharper. No shortcuts on quality.</div>
+    <p>I'm Chiwetalu Ifechukwu, a remote copywriter with 2 years of experience writing conversion-focused content for SaaS brands, health companies, and event businesses across global markets.</p>
+    <p>I work at the intersection of psychology and storytelling. Every piece I write is built to move people from hesitation to action. I use AI tools including Claude and Groq to deliver faster without sacrificing quality.</p>
+    <p>Strong English. Detail-oriented. Remote-ready. I treat every client project like it has my name on it because it does.</p>
+    <div class="skills-grid">
+      <div class="skill-item">Sales Page Copy</div>
+      <div class="skill-item">Email Sequences</div>
+      <div class="skill-item">Meta and TikTok Ads</div>
+      <div class="skill-item">Video Scripts and Hooks</div>
+      <div class="skill-item">SEO Blog Content</div>
+      <div class="skill-item">SMS Campaigns</div>
+      <div class="skill-item">Landing Pages</div>
+      <div class="skill-item">Brand Voice</div>
+    </div>
+  </div>
+  <div>
+    <div class="exp-card">
+      <div class="exp-role">Freelance Copywriter</div>
+      <div class="exp-company">Independent Clients (Remote)</div>
+      <div class="exp-date">Jan 2023 — Present</div>
+      <div class="exp-desc">Delivered conversion copy for SaaS tools, health brands, and event companies. Focus areas include email sequences, landing pages, video scripts, and paid social ad copy. Use AI-assisted workflows to deliver quality at speed.</div>
+    </div>
+    <div class="exp-card">
+      <div class="exp-role">Content and Copy Strategist</div>
+      <div class="exp-company">Digital Marketing Agency (Contract)</div>
+      <div class="exp-date">Jun 2022 — Dec 2022</div>
+      <div class="exp-desc">Managed copy for multiple client accounts simultaneously. Wrote blog content, ad creatives, and email campaigns. Introduced AI-assisted workflows that improved production speed significantly.</div>
+    </div>
+    <div class="exp-card">
+      <div class="exp-role">Junior Copywriter</div>
+      <div class="exp-company">E-commerce Brand (Remote)</div>
+      <div class="exp-date">Jan 2022 — May 2022</div>
+      <div class="exp-desc">Wrote product descriptions, promotional emails, and social content for a health and wellness brand. First role where I saw the direct relationship between copy quality and conversion rates.</div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="section-tag">What I Do</div>
+  <h2 class="section-title">Services built for performance.</h2>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <div class="service-title">Conversion Copywriting</div>
+      <div class="service-desc">Landing pages, sales pages, and funnels built to convert. Every word earns its place. No filler, no fluff.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">02</div>
+      <div class="service-title">Email and SMS Campaigns</div>
+      <div class="service-desc">Welcome sequences to re-engagement flows. Campaigns that get opened, read, and clicked consistently.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">03</div>
+      <div class="service-title">Paid Social Ad Copy</div>
+      <div class="service-desc">TikTok, Meta, YouTube. Scroll-stopping hooks and ad scripts built to perform in the first 3 seconds.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">04</div>
+      <div class="service-title">Video Scripts and Hooks</div>
+      <div class="service-desc">Short-form scripts, hooks, and UGC briefs for creators and brands. Built for retention and platform performance.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">05</div>
+      <div class="service-title">Event and Brand Copy</div>
+      <div class="service-desc">Corporate events, weddings, and celebrations. Copy that builds anticipation, creates desire, and fills seats.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">06</div>
+      <div class="service-title">Brand Voice and Messaging</div>
+      <div class="service-desc">Positioning, tone of voice, and messaging frameworks that stay consistent across every touchpoint.</div>
+    </div>
+  </div>
+</section>
+
+<section id="portfolio">
+  <div class="section-tag">Selected Work</div>
+  <h2 class="section-title">Real copy. Click to read it.</h2>
+
+  <div class="portfolio-tabs">
+    <button class="tab-btn active" onclick="filter('all',this)">All Work</button>
+    <button class="tab-btn" onclick="filter('saas',this)">SaaS</button>
+    <button class="tab-btn" onclick="filter('health',this)">Health</button>
+    <button class="tab-btn" onclick="filter('events',this)">Events</button>
+    <button class="tab-btn" onclick="filter('video',this)">Video Scripts</button>
+  </div>
+
+  <div class="portfolio-grid">
+
+    <div class="p-card active" data-niche="saas">
+      <span class="p-niche">SaaS</span>
+      <div class="p-body">
+        <div class="p-type">Landing Page — Hero Copy</div>
+        <div class="p-title">Pipeline Management Tool — Hero Section</div>
+        <div class="p-excerpt">Opened with the core pain — invisible pipeline leaks — and positioned the product as the only tool that shows revenue teams where deals are stalling and exactly why.</div>
+        <div class="p-result">Delivered for B2B SaaS client, 14-day trial campaign</div>
+      </div>
+      <button class="p-expand-btn" onclick="toggle(this)">Read the Copy</button>
+      <div class="p-full-copy">HEADLINE:
+"Your pipeline is leaking. You just can't see where."
+
+SUBHEADLINE:
+"FlowOps gives revenue teams complete visibility into every deal, every stage, and every risk — so you close faster and forecast with confidence."
+
+BODY:
+Most CRMs tell you where your deals are.
+FlowOps tells you why they're stalling — and what to do about it.
+
+Plug into your existing tools in under 10 minutes.
+No training required. No data migration headaches.
+
+Join 400+ revenue teams who replaced their spreadsheet chaos with one clean pipeline.
+
+CTA: "Start free for 14 days. No card required."
+
+SUPPORTING LINE:
+"Used by SDRs, AEs, and RevOps leads at fast-growing B2B companies."</div>
+    </div>
+
+    <div class="p-card active" data-niche="saas">
+      <span class="p-niche">SaaS</span>
+      <div class="p-body">
+        <div class="p-type">Email Sequence — 3-Part Onboarding</div>
+        <div class="p-title">SaaS Tool — Trial to Paid Conversion Emails</div>
+        <div class="p-excerpt">Three emails moving new trial users from signup to paying customer. Built around behavioural triggers — what the user has done and not done inside the product within 7 days.</div>
+        <div class="p-result">Delivered for SaaS client onboarding automation workflow</div>
+      </div>
+      <button class="p-expand-btn" onclick="toggle(this)">Read the Copy</button>
+      <div class="p-full-copy">EMAIL 1 — Day 0 (Welcome)
+Subject: "You just made your sales team's job easier."
+
+Hey [Name],
+
+Welcome to FlowOps.
+
+Quick thing before you dive in — most teams that get the most out of FlowOps do one thing first: connect their CRM.
+
+Takes 4 minutes. Here's how.
+
+[Connect your CRM]
+
+Once connected, you'll see your entire pipeline scored, prioritized, and ready to work.
+
+Talk soon,
+The FlowOps Team
+
+---
+
+EMAIL 2 — Day 3
+Subject: "Your pipeline has a problem (we found it)"
+
+Hey [Name],
+
+Based on your data, here's what we're seeing:
+
+3 deals have been in "Proposal Sent" for over 14 days with no activity.
+
+That's not a pipeline — that's a waiting room.
+
+FlowOps flags these automatically so your team knows exactly where to focus.
+
+[See your at-risk deals]
+
+You've got this,
+The FlowOps Team
+
+---
+
+EMAIL 3 — Day 7
+Subject: "Before your trial ends — one thing"
+
+Hey [Name],
+
+Your trial ends in 7 days.
+
+Here's what teams tell us after switching to FlowOps full time:
+
+"We stopped losing deals we didn't even know were at risk."
+
+If that sounds like what your team needs, upgrading takes 2 clicks.
+
+[Upgrade my plan]
+
+Either way — glad you tried us.
+The FlowOps Team</div>
+    </div>
+
+    <div class="p-card active" data-niche="health">
+      <span class="p-niche">Health and Wellness</span>
+      <div class="p-body">
+        <div class="p-type">Sales Page — Full Copy</div>
+        <div class="p-title">Supplement Brand — Product Launch Page</div>
+        <div class="p-excerpt">Reframed the reader's fatigue as a deficiency problem rather than a discipline problem. Built credibility through ingredient specificity and removed the main checkout objection with a clear guarantee.</div>
+        <div class="p-result">Delivered for health supplement brand product launch</div>
+      </div>
+      <button class="p-expand-btn" onclick="toggle(this)">Read the Copy</button>
+      <div class="p-full-copy">HEADLINE:
+"You're not tired because you're lazy. You're tired because your body is running on empty."
+
+SUBHEADLINE:
+"Vitara Daily is built for high-output professionals who can't afford to slow down."
+
+BODY:
+Most supplements give you a spike. Then a crash. Then nothing.
+
+Vitara Daily works differently.
+
+Our formula combines clinically studied adaptogens with essential micronutrients most high-performing adults are chronically deficient in — magnesium, B12, ashwagandha, and CoQ10 — in doses that actually move the needle.
+
+No proprietary blends hiding weak doses.
+No artificial stimulants masking real fatigue.
+Just clean, sustained energy from morning through your last meeting.
+
+What our customers notice first:
+— Clearer thinking by week 2
+— Better sleep quality by week 3
+— Consistent energy without the afternoon crash
+
+30-day supply. 60-day money-back guarantee.
+If you don't feel the difference, you pay nothing.
+
+CTA: "Start my 30-day trial"</div>
+    </div>
+
+    <div class="p-card active" data-niche="health">
+      <span class="p-niche">Health and Wellness</span>
+      <div class="p-body">
+        <div class="p-type">Ad Hooks — Meta and TikTok</div>
+        <div class="p-title">Wellness Brand — Scroll-Stop Hook Pack</div>
+        <div class="p-excerpt">Four hooks for paid and organic use. Written to interrupt the scroll in the first 2 seconds using pattern-break, curiosity, and identity-challenge techniques. Includes one UGC brief.</div>
+        <div class="p-result">Delivered as part of paid social creative package</div>
+      </div>
+      <button class="p-expand-btn" onclick="toggle(this)">Read the Copy</button>
+      <div class="p-full-copy">HOOK 1:
+"If you wake up tired even after 8 hours of sleep — this is why."
+
+HOOK 2:
+"I stopped drinking coffee for 30 days. Here's what I used instead and what happened to my energy."
+
+HOOK 3:
+"Your body is not broken. It's just missing these 4 things."
+
+HOOK 4 — UGC Brief Direction:
+Creator speaks directly to camera, casual home setting.
+Opens with: "I was hitting 4 coffees a day just to function."
+Shares honest before and after of first 3 weeks.
+No overselling. Ends with: "I don't know why I waited this long."
+
+Note to editor: Keep raw and unpolished. No cuts on the main hook. Let it breathe.</div>
+    </div>
+
+    <div class="p-card active" data-niche="events">
+      <span class="p-niche">Events (NDA)</span>
+      <div class="p-body">
+        <div class="p-type">Social Media Promo Copy</div>
+        <div class="p-title">Confidential Client — Corporate and Social Events</div>
+        <div class="p-excerpt">Three-post package for a Nigeria-based events company covering corporate conferences, weddings, and birthday celebrations. Positioned the brand away from generic planning toward premium experience design.</div>
+        <div class="p-result">Client name withheld under NDA. Nigeria-based events brand.</div>
+      </div>
+      <button class="p-expand-btn" onclick="toggle(this)">Read the Copy</button>
+      <div class="p-full-copy">CORPORATE EVENT POST:
+
+Headline: "Your next business breakthrough starts in one room."
+
+We don't do ordinary events.
+
+We engineer experiences that shift perspectives, close deals, and build the kind of connections that actually move your business forward.
+
+From intimate boardroom sessions to full-scale corporate conferences in Lagos — every detail is handled so you can focus on what matters: your people and your results.
+
+Limited seats. Serious attendees only.
+DM us to secure your table.
+
+---
+
+WEDDING POST:
+
+Headline: "Your wedding day deserves more than a checklist."
+
+You've imagined this day your whole life.
+The flowers. The lighting. The moment everyone turns to look at you.
+
+We've spent years turning those moments into memories that last decades — for couples across Nigeria who refused to settle for ordinary.
+
+From intimate garden ceremonies to grand Lagos ballroom receptions, every detail is handled with the care it deserves.
+
+Because on your wedding day, you should feel nothing but present.
+
+Inquiries open. Dates fill fast.
+
+---
+
+BIRTHDAY POST:
+
+Hook: "Turn 30 once. Make it unforgettable."
+
+This isn't just a party — it's a statement.
+
+Whether you're celebrating 18, 30, or 50 — you deserve an event that reflects exactly who you are and how far you've come.
+
+Custom themes. Premium vendors. Flawless execution.
+
+Your story deserves a night nobody forgets.
+Let's build it together. DM or click the link.</div>
+    </div>
+
+    <div class="p-card active" data-niche="video">
+      <span class="p-niche">Video Scripts</span>
+      <div class="p-body">
+        <div class="p-type">Short-Form Script — Motivation Niche</div>
+        <div class="p-title">The Caesar Mindset — Channel Script and Hook</div>
+        <div class="p-excerpt">Written for a motivation and personal development YouTube channel. Opens with a pattern-interrupt hook and leads into a legacy-building narrative aligned with the channel identity: Rise. Inspire. Conquer.</div>
+        <div class="p-result">Delivered for The Caesar Mindset — youtube.com/@thecaesarmindset</div>
+      </div>
+      <button class="p-expand-btn" onclick="toggle(this)">Read the Copy</button>
+      <div class="p-full-copy">HOOK (first 3 seconds):
+"Most people will die with their potential still inside them."
+
+SCRIPT:
+Julius Caesar didn't wait for permission to become great.
+At 31, he was broke and in debt.
+By 44, he had conquered the known world.
+
+The difference between you and the person you want to become is not talent.
+It's not timing.
+It's not where you were born.
+
+It's the decision — the one you keep postponing — to stop waiting and start building.
+
+Every day you stay comfortable, someone hungrier is out there doing the work.
+
+You were not built for average.
+You were built to rise. To lead. To conquer.
+
+So the question is simple: when do you start?
+
+The answer should be today.
+
+Rise. Inspire. Conquer.
+Subscribe to The Caesar Mindset.
+
+---
+
+CAPTION:
+"Most people will die with their dreams still inside them. Not you. #MindsetShift #RiseAndConquer #CaesarMindset #Motivation #Legacy"</div>
+    </div>
+
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-tag center">Get In Touch</div>
+  <h2 class="section-title" style="text-align:center;margin:0 auto 0.5rem;">Ready to work together?</h2>
+  <p class="contact-sub">Available for freelance projects and full-time remote roles. Response within 24 hours.</p>
+  <div class="contact-links">
+    <a href="mailto:Ifechukwudarlington.dev@gmail.com" class="contact-item">Ifechukwudarlington.dev@gmail.com</a>
+    <a href="tel:+2348060161105" class="contact-item">+234 806 016 1105</a>
+  </div>
+</section>
+
+<footer>
+  <span>Chiwetalu Ifechukwu — Copywriter</span>
+  <span>Remote — Available Worldwide</span>
+</footer>
+
+<script>
+  function filter(niche, btn) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.p-card').forEach(card => {
+      card.classList.toggle('active', niche === 'all' || card.dataset.niche === niche);
+    });
+  }
+  function toggle(btn) {
+    const copy = btn.nextElementSibling;
+    const isOpen = copy.classList.contains('open');
+    copy.classList.toggle('open', !isOpen);
+    btn.textContent = isOpen ? 'Read the Copy' : 'Close Copy';
+  }
+</script>
+</body>
+</html>
